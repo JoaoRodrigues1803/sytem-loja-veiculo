@@ -68,3 +68,40 @@ export const consultarTodos = async (search) => {
         }
     }
 } 
+
+export const consultarID = async (id) => {
+    // Obter uma conexão do pool
+    const cx = await pool.getConnection(); 
+    try {
+        // Query para consultar todos os veículos
+        const query = `SELECT * FROM veiculo WHERE id = ?`;
+
+        // Executar a query com os parâmetros
+        const [rows] = await cx.query(query, [id]);
+        
+        // Retornar os resultados da consulta
+        return rows; 
+    } catch (error) {
+        // Lançar o erro para ser tratado pelo chamador
+        throw error; 
+    } finally {
+        if (cx) {
+            cx.release(); // Liberar a conexão de volta ao pool
+        }
+    }
+};
+
+export const deletar = async (id) => {
+    const cx = await pool.getConnection();
+    try {
+        const query = 'DELETE FROM veiculo WHERE id = ?';
+        const [result] = await cx.query(query, [id]);
+        return result;
+    } catch (error) {
+        throw error;
+    } finally {
+        if (cx) {
+            cx.release();
+        }
+    }
+};
